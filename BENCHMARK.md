@@ -10,3 +10,14 @@
 - **Preprocess**: `1600×1000` raw frame → `PIL.Image.thumbnail((448, 448))` + JPEG Q80
 - **Warmup Latency**: `304.1 ms`
 - **End-to-End Decision Latency**: `217.5 ms` (`333` prompt tokens + `16` completion tokens, `OK=True`)
+
+## 2026-12-16 | Modular Zero-Shot VLM Agent (4-Game Local Baseline, 0.25 min/game)
+- **Model**: `Qwen/Qwen2.5-VL-3B-Instruct` (vLLM local port `28409`, Warmup `270.1 ms` -> 1st-frame `210.0 ms`, **40× faster** than 8.5s cold start)
+- **Reliability**: `4/4` games `status=ok`, `121/121 (100.0%)` structured JSON `VLM OK`
+
+| Game | Status | Steps | VLM OK | Avg Latency (ms) |
+| :--- | :---: | :---: | :---: | :---: |
+| `off_line` | `ok` | 38 | `36/36` | `224.4` |
+| `blarglike` | `ok` | 27 | `25/25` | `253.9` |
+| `asteroid_capitalist` | `ok` | 26 | `24/24` | `341.3` |
+| `cavebots` | `ok` | 38 | `36/36` | `254.3` |
