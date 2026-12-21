@@ -1,0 +1,37 @@
+### 模型配置（直接指向本地缓存快照，0 下载）
+model_name_or_path: /data1/lck/personal/cache/hf/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3
+image_max_pixels: 262144
+trust_remote_code: true
+
+### 方法配置（LoRA SFT）
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_target: all
+freeze_vision_tower: true
+
+### 数据集配置
+dataset_dir: /data1/lck/personal/projects/sft-lab/data
+dataset: game_action_sft
+template: qwen2_vl
+cutoff_len: 1024
+preprocessing_num_workers: 4
+
+### 输出与日志
+output_dir: /data1/lck/personal/projects/sft-lab/outputs/qwen25vl_3b_game_lora
+logging_steps: 5
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### 训练超参（单张 4090 极其友好：等效 Batch=8，BF16）
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true

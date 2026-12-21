@@ -21,3 +21,9 @@
 | `blarglike` | `ok` | 27 | `25/25` | `253.9` |
 | `asteroid_capitalist` | `ok` | 26 | `24/24` | `341.3` |
 | `cavebots` | `ok` | 38 | `36/36` | `254.3` |
+
+## 2026-12-21 | Qwen2.5-VL-3B Multimodal LoRA SFT -> Merge -> vLLM Closed Loop
+- **Setup**: Single RTX 4090 (24GB), LLaMA-Factory `0.9.6.dev0`, BF16, `lora_rank=8`, `lora_alpha=16`, `lora_target=all`, `freeze_vision_tower=true`
+- **Training**: 120 ShareGPT image-action pairs, 3 epochs (45 steps, effective batch 8), runtime **`85.3s`** (`4.22 samples/s`)
+- **Convergence & Size**: Loss **`2.0892 -> 0.0159`**, LoRA adapter only **`58 MB`** (<1% of 7.1 GB merged model)
+- **Unconstrained vLLM Eval (No `response_format`)**: **`3 / 3 (100%)`** native valid JSON & exact spatial action match on unseen coordinates

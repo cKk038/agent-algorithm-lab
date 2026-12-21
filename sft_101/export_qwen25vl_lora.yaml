@@ -1,0 +1,10 @@
+model_name_or_path: /data1/lck/personal/cache/hf/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3
+adapter_name_or_path: /data1/lck/personal/projects/sft-lab/outputs/qwen25vl_3b_game_lora
+template: qwen2_vl
+finetuning_type: lora
+trust_remote_code: true
+
+export_dir: /data1/lck/personal/projects/sft-lab/outputs/qwen25vl_3b_game_merged
+export_size: 5
+export_device: cpu
+export_legacy_format: false
